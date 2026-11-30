@@ -1,29 +1,59 @@
 # MLTNumberScrollAnimatedView
 
-[![CI Status](https://img.shields.io/travis/4dmoonlight/MLTNumberScrollAnimatedView.svg?style=flat)](https://travis-ci.org/4dmoonlight/MLTNumberScrollAnimatedView)
-[![Version](https://img.shields.io/cocoapods/v/MLTNumberScrollAnimatedView.svg?style=flat)](https://cocoapods.org/pods/MLTNumberScrollAnimatedView)
-[![License](https://img.shields.io/cocoapods/l/MLTNumberScrollAnimatedView.svg?style=flat)](https://cocoapods.org/pods/MLTNumberScrollAnimatedView)
-[![Platform](https://img.shields.io/cocoapods/p/MLTNumberScrollAnimatedView.svg?style=flat)](https://cocoapods.org/pods/MLTNumberScrollAnimatedView)
-
-## Example
-
-To run the example project, clone the repo, and run `pod install` from the Example directory first.
-
-## Requirements
+A UIKit view for rolling the digits in a string. Pass a formatted amount (including
+currency symbols, grouping separators, and decimals) directly. Decimal digits
+roll independently; other characters are displayed in input order.
 
 ## Installation
 
-MLTNumberScrollAnimatedView is available through [CocoaPods](https://cocoapods.org). To install
-it, simply add the following line to your Podfile:
+Requires iOS 12+ and Xcode 14+ (Swift tools 5.7). There are no external dependencies.
 
-```ruby
-pod 'MLTNumberScrollAnimatedView'
+In Xcode, choose **File → Add Package Dependencies…** and enter:
+
+```text
+https://github.com/4dmoonlight/MLTNumberScrollAnimatedView.git
 ```
 
-## Author
+Select the `MLTNumberScrollAnimatedView` product for your app target. For a
+checkout without an SPM version tag, choose the desired branch or commit. If
+migrating from CocoaPods, remove this pod from your Podfile before linking the
+Swift package. Your import and calls do not change.
 
-Hou Rui, 4dmoonlight@users.noreply.github.com
+## Usage
+
+```swift
+import MLTNumberScrollAnimatedView
+
+let amount = MLTNumberScrollAnimatedView(
+    font: .monospacedDigitSystemFont(ofSize: 32, weight: .semibold),
+    textColor: .black
+)
+amount.setValue("¥1,234.56", animated: false)
+amount.setValue("¥1,249.00")
+```
+
+The view supplies an intrinsic content size for Auto Layout. Call
+`setValue` on the main thread. Initial values, clears, off-window updates, and
+updates with Reduce Motion enabled apply immediately. An unchanged value is a
+no-op; a newer value cancels an in-flight update's completion.
+
+Each digit uses a clipped Core Animation layer and a cached digit-strip image
+shared by its numeral set. Changing digits animate the strip's position without
+per-frame text layout or drawing; unchanged slots are reused. VoiceOver reads
+the current string as one element.
+
+## Example and tests
+
+Open `Example/MLTNumberScrollAnimatedView.xcodeproj` and run the Example
+scheme. It consumes the local Swift package directly.
+
+Run the package's tests on an iOS simulator from Xcode, or with:
+
+```sh
+xcodebuild test -scheme MLTNumberScrollAnimatedView \
+  -destination 'platform=iOS Simulator,name=<installed simulator>'
+```
 
 ## License
 
-MLTNumberScrollAnimatedView is available under the MIT license. See the LICENSE file for more info.
+MIT. See [LICENSE](LICENSE).

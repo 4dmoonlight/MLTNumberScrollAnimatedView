@@ -7,13 +7,11 @@
 //
 
 import UIKit
-import SnapKit
 import MLTNumberScrollAnimatedView
 
 class ViewController: UIViewController {
 
     private let animateNumberView = MLTNumberScrollAnimatedView(font: .systemFont(ofSize: 30), textColor: .red)
-    private var currentValue: Double = 0.0
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -21,18 +19,19 @@ class ViewController: UIViewController {
         
         view.addSubview(animateNumberView)
         view.addSubview(textfield)
-        animateNumberView.snp.makeConstraints { make in
-            make.center.equalTo(self.view)
-        }
+        animateNumberView.translatesAutoresizingMaskIntoConstraints = false
         let label = UILabel()
         label.text = "--.--"
+        label.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(label)
-        
-        label.snp.makeConstraints { make in
-            make.left.equalTo(animateNumberView.snp.right).offset(3)
-            make.centerY.equalTo(animateNumberView)
-        }
-        
+        NSLayoutConstraint.activate([
+            animateNumberView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            animateNumberView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            label.leadingAnchor.constraint(equalTo: animateNumberView.trailingAnchor, constant: 3),
+            label.centerYAnchor.constraint(equalTo: animateNumberView.centerYAnchor)
+        ])
+        animateNumberView.setValue("¥1,234.56")
+
         let btn = UIButton(frame: CGRect(x: 80, y: 180, width:120, height: 40))
         btn.layer.borderColor = UIColor.brown.cgColor
         btn.addTarget(self, action: #selector(clickBtn), for: .touchUpInside)

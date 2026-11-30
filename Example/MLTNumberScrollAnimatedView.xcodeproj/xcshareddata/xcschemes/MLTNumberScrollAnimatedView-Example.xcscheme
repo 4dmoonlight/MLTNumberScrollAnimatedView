@@ -20,20 +20,6 @@
                ReferencedContainer = "container:MLTNumberScrollAnimatedView.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "NO"
-            buildForArchiving = "NO"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "607FACE41AFB9204008FA782"
-               BuildableName = "MLTNumberScrollAnimatedView_Tests.xctest"
-               BlueprintName = "MLTNumberScrollAnimatedView_Tests"
-               ReferencedContainer = "container:MLTNumberScrollAnimatedView.xcodeproj">
-            </BuildableReference>
-         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -42,18 +28,7 @@
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
       language = ""
       shouldUseLaunchSchemeArgsEnv = "YES">
-      <Testables>
-         <TestableReference
-            skipped = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "607FACE41AFB9204008FA782"
-               BuildableName = "MLTNumberScrollAnimatedView_Tests.xctest"
-               BlueprintName = "MLTNumberScrollAnimatedView_Tests"
-               ReferencedContainer = "container:MLTNumberScrollAnimatedView.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
-      </Testables>
+      <Testables/>
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
