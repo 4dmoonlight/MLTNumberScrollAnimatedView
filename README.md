@@ -46,7 +46,7 @@ the current string as one element.
 ## Example and tests
 
 Open `Example/MLTNumberScrollAnimatedView.xcodeproj` and run the Example
-scheme. It consumes the local Swift package directly.
+scheme. The example targets iOS 15 and consumes the local Swift package directly.
 
 Run the package's tests on an iOS simulator from Xcode, or with:
 
