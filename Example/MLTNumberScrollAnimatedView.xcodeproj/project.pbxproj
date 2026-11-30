@@ -42,6 +42,7 @@
 		607FACC71AFB9204008FA782 = {
 			isa = PBXGroup;
 			children = (
+				607FACF51AFB993E008FA782 /* Documentation */,
 				607FACD21AFB9204008FA782 /* Example for MLTNumberScrollAnimatedView */,
 				607FACD11AFB9204008FA782 /* Products */,
 			);
@@ -77,6 +78,7 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
+		607FACF51AFB993E008FA782 /* Documentation */ = {
 			isa = PBXGroup;
 			children = (
 				1C88958D4F373D58C7FBF3E6 /* README.md */,
