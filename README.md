@@ -14,10 +14,11 @@ In Xcode, choose **File → Add Package Dependencies…** and enter:
 https://github.com/4dmoonlight/MLTNumberScrollAnimatedView.git
 ```
 
-Select the `MLTNumberScrollAnimatedView` product for your app target. For a
-checkout without an SPM version tag, choose the desired branch or commit. If
-migrating from CocoaPods, remove this pod from your Podfile before linking the
-Swift package. Your import and calls do not change.
+Choose a dependency version of `0.2.0` or later and select the
+`MLTNumberScrollAnimatedView` product for your app target. Releases are published
+as Swift Package Manager version tags on GitHub. If migrating from CocoaPods,
+remove this pod from your Podfile before linking the Swift package. Keep your
+existing import and calls.
 
 ## Usage
 
