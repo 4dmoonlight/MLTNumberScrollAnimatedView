@@ -4,6 +4,10 @@ A UIKit view for rolling the digits in a string. Pass a formatted amount (includ
 currency symbols, grouping separators, and decimals) directly. Decimal digits
 roll independently; other characters are displayed in input order.
 
+## Demo
+
+![Digit carry from 99 to 100, a formatted yen amount, and Arabic-Indic digits rolling in the iOS simulator](docs/number-scroll-demo.gif)
+
 ## Installation
 
 Requires iOS 12+ and Xcode 14+ (Swift tools 5.7). There are no external dependencies.
